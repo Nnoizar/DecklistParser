@@ -29,6 +29,18 @@ const getDisplayType = (data) => {
   return stripToBaseTypes(data.type_line || '');
 };
 
+const getManaCost = (data) => {
+  const cost = data.mana_cost || (data.card_faces ?? [])
+    .map(face => face.mana_cost)
+    .filter(Boolean)
+    .join(' // ');
+
+  return cost
+    .split(' // ')
+    .map(part => part.replace(/^\{(\d+)\}$/, '$1'))
+    .join(' // ');
+}; 
+
 export default function CardTypeChecker({ cardList }) {
   const [annotatedCards, setAnnotatedCards] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -65,6 +77,7 @@ export default function CardTypeChecker({ cardList }) {
           'Card Name': name,
           'Quantity': card.Quantity,
           'Card Type': getDisplayType(data),              // actual type (e.g., "Creature", "Instant", "Land")
+          'Mana Cost': getManaCost(data),
           'Oracle Text': normalizeOracle(rawOracle),
           'Function in the deck': ''
         };
@@ -74,6 +87,7 @@ export default function CardTypeChecker({ cardList }) {
           'Card Name': name,
           'Quantity': card.Quantity,
           'Card Type': '',
+          'Mana Cost': '',
           'Oracle Text': '',
           'Function in the deck': ''
         };
