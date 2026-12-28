@@ -37,7 +37,7 @@ const getManaCost = (data) => {
 
   return cost
     .split(' // ')
-    .map(part => part.replace(/^\{(\d+)\}$/, '$1'))
+    .map(part => part === '{0}' ? '0' : part)
     .join(' // ');
 }; 
 
