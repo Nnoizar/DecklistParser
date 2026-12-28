@@ -41,6 +41,7 @@ const getManaCost = (data) => {
     .join(' // ');
 }; 
 
+
 export default function CardTypeChecker({ cardList }) {
   const [annotatedCards, setAnnotatedCards] = useState([]);
   const [loading, setLoading] = useState(false);
